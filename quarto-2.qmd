@@ -2,5 +2,11 @@
 title: "Quarto 2"
 author: "Srinesh Nandhakumar"
 format: html
+execute:
+  echo: false
 ---
 
+
+```{r}
+suppressPackageStartupMessages(library(tidyverse))
+```
