@@ -10,3 +10,34 @@ execute:
 ```{r}
 suppressPackageStartupMessages(library(tidyverse))
 ```
+
+```{r}
+#| message: false
+#| warning: false
+# Visualize engine displacement vs highway fuel economy with class and drive type
+mpg |>
+  ggplot(aes(x = displ, y = hwy, color = class, size = cyl)) +
+  geom_point(alpha = 0.75) +
+  geom_smooth(
+    aes(x = displ, y = hwy, group = drv),
+    inherit.aes = FALSE,
+    method = "loess",
+    se = FALSE,
+    color = "black",
+    linetype = "dashed",
+    linewidth = 0.9
+  ) +
+  facet_wrap(~ drv, nrow = 1) +
+  scale_color_brewer(type = "qual", palette = "Set2") +
+  scale_size_continuous(range = c(2, 6)) +
+  labs(
+    title = "Engine Displacement vs Highway MPG",
+    subtitle = "mpg dataset plotted by drive type (drv), with class and cylinder count",
+    x = "Engine displacement (liters)",
+    y = "Highway miles per gallon",
+    color = "Vehicle class",
+    size = "Cylinders"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(legend.position = "bottom")
+```
